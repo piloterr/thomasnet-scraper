@@ -326,30 +326,30 @@ Example response from the API reference, abridged — real values depend on the 
 | Field | Type | Description |
 |---|---|---|
 | `company` | object |  |
-| `company.ads` | object |  |
+| `company.ads` | null |  |
 | `company.url` | string |  |
 | `company.name` | string |  |
-| `company.news` | object |  |
+| `company.news` | null |  |
 | `company.tier` | string |  |
 | `company.type` | string |  |
-| `company.brands` | object |  |
-| `company.social` | object |  |
-| `company.videos` | object |  |
+| `company.brands` | null |  |
+| `company.social` | null |  |
+| `company.videos` | null |  |
 | `company.address` | object |  |
 | `company.heading` | object |  |
 | `company.website` | string |  |
 | `company.families[]` | object[] |  |
 | `company.headings[]` | object[] |  |
-| `company.logo_url` | object |  |
-| `company.premiums` | object |  |
-| `company.products` | object |  |
-| `company.personnel` | object |  |
+| `company.logo_url` | null |  |
+| `company.premiums` | null |  |
+| `company.products` | null |  |
+| `company.personnel` | null |  |
 | `company.tgrams_id` | string |  |
-| `company.company_ad` | object |  |
+| `company.company_ad` | null |  |
 | `company.is_claimed` | boolean |  |
 | `company.logo_title` | string |  |
 | `company.description` | string |  |
-| `company.whitepapers` | object |  |
+| `company.whitepapers` | null |  |
 
 ## Thomasnet Search API
 
@@ -745,15 +745,15 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].rank` | string |  |
 | `results[].tier` | string |  |
 | `results[].type` | string |  |
-| `results[].videos` | object |  |
+| `results[].videos` | null |  |
 | `results[].address` | object |  |
-| `results[].heading` | object |  |
+| `results[].heading` | null |  |
 | `results[].website` | string |  |
-| `results[].distance` | object |  |
+| `results[].distance` | null |  |
 | `results[].headings[]` | object[] |  |
-| `results[].logo_url` | object |  |
+| `results[].logo_url` | null |  |
 | `results[].pdm_text` | string |  |
-| `results[].products` | object |  |
+| `results[].products` | null |  |
 | `results[].tgrams_id` | string |  |
 | `results[].is_claimed` | boolean |  |
 | `results[].logo_title` | string |  |
