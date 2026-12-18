@@ -8,15 +8,15 @@
 
 The **Piloterr Thomasnet Scraper API** lets you extract public data from Thomasnet as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Thomasnet Company API** — Get a full Thomasnet supplier profile from a company URL, including contact details, product categories, and business information.
-- **Thomasnet Search API** — Search Thomasnet suppliers from a search or category URL and get company listings, filters, name suggestions, and pagination.
+- **Thomasnet Company API** — Thomasnet company API: full supplier profile from a company URL with contact details, product categories, description, revenue and employee ranges.
+- **Thomasnet Search API** — Thomasnet supplier search API: supplier listings from a search or category URL with address, phone, website, capabilities, revenue and pagination.
 
 Use it for lead generation, CRM enrichment, market mapping, investment research or job market analytics.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Thomasnet Company API](#thomasnet-company-api) | `/v2/thomasnet/company` | 300 | Get a full Thomasnet supplier profile from a company URL, including contact details, product categories, and business information. |
-| [Thomasnet Search API](#thomasnet-search-api) | `/v2/thomasnet/search` | 300 | Search Thomasnet suppliers from a search or category URL and get company listings, filters, name suggestions, and pagination. |
+| [Thomasnet Company API](#thomasnet-company-api) | `/v2/thomasnet/company` | 300 | Thomasnet company API |
+| [Thomasnet Search API](#thomasnet-search-api) | `/v2/thomasnet/search` | 300 | Thomasnet supplier search API |
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Thomasnet Company API
 
-Get a full Thomasnet supplier profile from a company URL, including contact details, product categories, and business information.
+Thomasnet company API: full supplier profile from a company URL with contact details, product categories, description, revenue and employee ranges.
 
 `GET | POST https://api.piloterr.com/v2/thomasnet/company` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -353,7 +353,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Thomasnet Search API
 
-Search Thomasnet suppliers from a search or category URL and get company listings, filters, name suggestions, and pagination.
+Thomasnet supplier search API: supplier listings from a search or category URL with address, phone, website, capabilities, revenue and pagination.
 
 `GET | POST https://api.piloterr.com/v2/thomasnet/search` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -789,6 +789,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
 - **One API key, hundreds of sources** — Thomasnet plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
+- **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
 ## FAQ
 
