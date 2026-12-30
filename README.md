@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Thomasnet Scraper API by Piloterr – scrape Thomasnet data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=thomasnet-scraper"><img src="images/banner.png" alt="Thomasnet Scraper API by Piloterr – scrape Thomasnet data as JSON" width="100%"></a>
 </p>
 
 # Thomasnet Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=thomasnet-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Thomasnet Scraper API** lets you extract public data from Thomasnet as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Thomasnet Company API** — Thomasnet company API: full supplier profile from a company URL with contact details, product categories, description, revenue and employee ranges.
-- **Thomasnet Search API** — Thomasnet supplier search API: supplier listings from a search or category URL with address, phone, website, capabilities, revenue and pagination.
+- **Thomasnet Company API** — Get a Thomasnet supplier profile from its URL: address, website, phone, annual sales, employee range, product headings and families.
+- **Thomasnet Search API** — Thomasnet search API: suppliers from a search or category URL with address, website, phone, sales range, staff count and pagination.
 
 Use it for lead generation, CRM enrichment, market mapping, investment research or job market analytics.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Thomasnet Company API](#thomasnet-company-api) | `/v2/thomasnet/company` | 300 | Thomasnet company API |
-| [Thomasnet Search API](#thomasnet-search-api) | `/v2/thomasnet/search` | 300 | Thomasnet supplier search API |
+| [Thomasnet Company API](#thomasnet-company-api) | `/v2/thomasnet/company` | 300 | Get a Thomasnet supplier profile from its URL |
+| [Thomasnet Search API](#thomasnet-search-api) | `/v2/thomasnet/search` | 300 | Thomasnet search API |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for lead generation, CRM enrichment, market mapping, investment research 
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=thomasnet-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Thomasnet Company API
 
-Thomasnet company API: full supplier profile from a company URL with contact details, product categories, description, revenue and employee ranges.
+Get a Thomasnet supplier profile from its URL: address, website, phone, annual sales, employee range, product headings and families.
 
 `GET | POST https://api.piloterr.com/v2/thomasnet/company` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -106,15 +106,7 @@ type ThomasnetCompany = {
       longitude?: number;
       state_name?: string;
     };
-    heading?: {
-      url?: unknown;
-      name?: string;
-      family_id?: string;
-      heading_id?: string;
-      description?: string;
-      family_name?: string;
-      natural_name?: string;
-    };
+    heading?: unknown;
     website?: string;
     families?: {
       id?: string;
@@ -131,13 +123,13 @@ type ThomasnetCompany = {
     premiums?: unknown;
     products?: unknown;
     personnel?: unknown;
+    qa_blocks?: unknown[];
     tgrams_id?: string;
     company_ad?: unknown;
     is_claimed?: boolean;
     logo_title?: string;
     description?: string;
     whitepapers?: unknown;
-    annual_sales?: string;
     [key: string]: unknown;
   };
   products?: {
@@ -146,7 +138,6 @@ type ThomasnetCompany = {
     capabilities?: unknown[];
     configurators?: unknown[];
   };
-  search_term?: string;
   business_details?: {
     first_column_sections?: {
       items?: Record<string, unknown>[];
@@ -162,6 +153,7 @@ type ThomasnetCompany = {
     url_slug?: string;
     natural_name?: string;
   }[];
+  search_term?: string;
 };
 
 const params = new URLSearchParams({
@@ -220,15 +212,7 @@ Example response from the API reference, abridged — real values depend on the 
       "longitude": -88.0778819,
       "state_name": "Illinois"
     },
-    "heading": {
-      "url": null,
-      "name": "Forks: Table",
-      "family_id": "157835",
-      "heading_id": "31172406",
-      "description": "Flatware distributor providing a full line of products for the restaurant industry. Stainless steel forks are offered in four different s…",
-      "family_name": "Forks",
-      "natural_name": "Table Forks"
-    },
+    "heading": null,
     "website": "https://zepole.com/",
     "families": [
       {
@@ -260,13 +244,13 @@ Example response from the API reference, abridged — real values depend on the 
     "premiums": null,
     "products": null,
     "personnel": null,
+    "qa_blocks": [],
     "tgrams_id": "20088400",
     "company_ad": null,
     "is_claimed": false,
     "logo_title": "Zepole Supply Co. Company Logo",
     "description": "A distributor of shelves and shelving units for the baking industry. These units are constructed of chrome plated wire shelves and are av…",
-    "whitepapers": null,
-    "annual_sales": "Under $1 Mil"
+    "whitepapers": null
   },
   "products": {
     "products": [],
@@ -274,12 +258,10 @@ Example response from the API reference, abridged — real values depend on the 
     "capabilities": [],
     "configurators": []
   },
-  "search_term": "Table Forks",
   "business_details": {
     "first_column_sections": [
       {
         "items": [
-          {},
           {}
         ],
         "label": "Website"
@@ -308,14 +290,9 @@ Example response from the API reference, abridged — real values depend on the 
   },
   "navigation_headings": [
     {
-      "id": "31161201",
-      "url_slug": "forks",
-      "natural_name": "Forks"
-    },
-    {
-      "id": "31172406",
-      "url_slug": "table-forks",
-      "natural_name": "Table Forks"
+      "id": "55174007",
+      "url_slug": "ovens",
+      "natural_name": "Ovens"
     }
   ]
 }
@@ -325,7 +302,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `company` | object |  |
+| `company` | object | Supplier profile: identifiers, name, website, phone, address, description, sales and employee ranges, founding year, product families and headings, and profile  |
 | `company.ads` | null |  |
 | `company.url` | string |  |
 | `company.name` | string |  |
@@ -336,7 +313,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `company.social` | null |  |
 | `company.videos` | null |  |
 | `company.address` | object |  |
-| `company.heading` | object |  |
+| `company.heading` | null |  |
 | `company.website` | string |  |
 | `company.families[]` | object[] |  |
 | `company.headings[]` | object[] |  |
@@ -344,16 +321,16 @@ Example response from the API reference, abridged — real values depend on the 
 | `company.premiums` | null |  |
 | `company.products` | null |  |
 | `company.personnel` | null |  |
+| `company.qa_blocks` | any[] |  |
 | `company.tgrams_id` | string |  |
 | `company.company_ad` | null |  |
 | `company.is_claimed` | boolean |  |
 | `company.logo_title` | string |  |
 | `company.description` | string |  |
-| `company.whitepapers` | null |  |
 
 ## Thomasnet Search API
 
-Thomasnet supplier search API: supplier listings from a search or category URL with address, phone, website, capabilities, revenue and pagination.
+Thomasnet search API: suppliers from a search or category URL with address, website, phone, sales range, staff count and pagination.
 
 `GET | POST https://api.piloterr.com/v2/thomasnet/search` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -361,7 +338,7 @@ Thomasnet supplier search API: supplier listings from a search or category URL w
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full Thomasnet search URL from your browser. |
+| `query` | string | ✅ | A thomasnet.com supplier search or category URL, copied from the browser. |
 
 ### Python example
 
@@ -683,48 +660,6 @@ Example response from the API reference, abridged — real values depend on the 
       "is_top_responder": null,
       "number_employees": "1-9",
       "other_activities": null
-    },
-    {
-      "url": "https://www.thomasnet.com/company/dz-flooring-30204802/profile",
-      "name": "DZ Flooring",
-      "tier": "NONE",
-      "type": "S",
-      "social": null,
-      "address": {
-        "zip": "60641",
-        "city": "Chicago",
-        "zip4": null,
-        "state": "IL",
-        "county": null,
-        "country": "USA",
-        "address1": "2929 N. Luna",
-        "address2": null,
-        "address3": null,
-        "latitude": 41.94615613,
-        "longitude": -87.7470686,
-        "state_name": "Illinois"
-      },
-      "heading": null,
-      "website": "Http://www.dzflooring.com",
-      "headings": null,
-      "logo_url": null,
-      "premiums": null,
-      "personnel": null,
-      "tgrams_id": "30204802",
-      "is_claimed": false,
-      "logo_title": "DZ Flooring Company Logo",
-      "description": "Flooring Contractor, Commercial & Residential Applications. Hardwood Flooring Install, Inspection, & Finishing. Also Painting, Ceramic Fl…",
-      "annual_sales": "Under $1 Mil",
-      "catalog_type": null,
-      "year_founded": null,
-      "is_advertiser": false,
-      "primary_phone": "(773) 968-4649",
-      "location_types": [
-        {}
-      ],
-      "is_top_responder": null,
-      "number_employees": "1-9",
-      "other_activities": null
     }
   ]
 }
@@ -734,12 +669,12 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `filters[]` | object[] |  |
+| `filters[]` | object[] | Filters offered by the page, each with id, label, section and count. |
 | `filters[].id` | string |  |
 | `filters[].count` | integer |  |
 | `filters[].label` | string |  |
 | `filters[].section` | string |  |
-| `results[]` | object[] |  |
+| `results[]` | object[] | Supplier cards of the page: name, url, tgrams_id, type, address, website, primary_phone, headings, description, annual_sales, number_employees, year_founded and |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
 | `results[].rank` | string |  |
@@ -787,7 +722,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Thomasnet plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Thomasnet plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=thomasnet-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -803,7 +738,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/thomasnet/company` **300**, `/v2/thomasnet/search` **300**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/thomasnet/company` **300**, `/v2/thomasnet/search` **300**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=thomasnet-scraper) for plans.
 
 ### What data does the Thomasnet API return?
 
@@ -842,20 +777,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=thomasnet-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=thomasnet-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=thomasnet-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=thomasnet-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Thomasnet is a trademark of its respective owner. This repository is not affiliated with or endorsed by Thomasnet. Examples are released under the MIT license.</sub>
